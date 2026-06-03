@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Station de dessalement | PHOSBOUCRAA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Tajawal','Inter',sans-serif;background:#f4f7fc;color:#0a2b3e;overflow-x:hidden;scroll-behavior:smooth;}
+        body.ltr{direction:ltr;text-align:left;}
+        body.rtl{direction:rtl;text-align:right;}
+        ::-webkit-scrollbar{width:8px;}
+        ::-webkit-scrollbar-track{background:#e2e8f0;}
+        ::-webkit-scrollbar-thumb{background:#0077be;border-radius:10px;}
+        .container{max-width:100%;margin:0 auto;padding:0 40px;}
+        @media(max-width:768px){.container{padding:0 20px;}}
+
+        /* HEADER */
+        header{background:linear-gradient(135deg,#012a36,#01497c);color:white;position:sticky;top:0;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+        .navbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:14px 0;gap:16px;}
+        .logo-area{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+        .dual-logo{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.08);padding:5px 15px;border-radius:60px;}
+        .logo-image-main{height:48px;width:auto;max-width:130px;object-fit:contain;}
+        .logo-secondary{height:42px;width:auto;border-right:1px solid rgba(255,255,255,0.3);padding-right:12px;}
+        .logo-text h2{font-size:1.2rem;font-weight:800;line-height:1.2;}
+        .logo-text p{font-size:0.68rem;opacity:0.85;}
+        .nav-links{display:flex;gap:16px;list-style:none;flex-wrap:wrap;}
+        .nav-links a{color:white;text-decoration:none;font-weight:600;font-size:0.88rem;padding-bottom:4px;border-bottom:2px solid transparent;transition:0.2s;white-space:nowrap;}
+        .nav-links a:hover,.nav-links a.active{border-bottom-color:#90e0ef;}
+        .special-nav{background:rgba(255,255,255,0.12);border-radius:30px;padding:3px 12px;}
+        .lang-switch{display:flex;gap:10px;background:rgba(255,255,255,0.15);padding:5px 12px;border-radius:40px;}
+        .lang-btn{background:none;border:none;color:white;font-weight:600;cursor:pointer;font-size:0.82rem;padding:3px 9px;border-radius:30px;transition:0.2s;font-family:inherit;}
+        .lang-btn.active{background:#ffb703;color:#023047;}
+        @media(max-width:768px){.navbar{justify-content:center;}.nav-links{order:2;justify-content:center;}.lang-switch{order:3;margin-top:6px;}}
+
+        /* HERO */
+        .hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;}
+        .hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+        .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(1,20,45,0.55) 0%,rgba(1,30,60,0.35) 50%,rgba(1,15,40,0.82) 100%);}
+        .hero-body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 60px 30px;}
+        .hero-eyebrow{font-size:12px;font-weight:500;letter-spacing:3px;color:rgba(255,255,255,0.7);text-transform:uppercase;margin-bottom:14px;}
+        .hero-title{font-size:clamp(30px,4.5vw,56px);font-weight:800;line-height:1.1;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,0.5);margin-bottom:0;}
+        .hero-title .accent{color:#4fc3f7;}
+        .hero-green-bar{width:48px;height:3px;background:#4caf50;border-radius:2px;margin:18px 0 20px;}
+        .hero-desc{font-size:15px;color:rgba(255,255,255,0.82);max-width:520px;line-height:1.65;}
+        .scroll-cue{position:absolute;right:48px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0.45;animation:cue-bounce 2s ease-in-out infinite;z-index:3;}
+        .scroll-cue span{font-size:9px;letter-spacing:2px;writing-mode:vertical-rl;color:white;text-transform:uppercase;}
+        .scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,white,transparent);}
+        @keyframes cue-bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+        .hero-stats-bar{position:relative;z-index:2;display:flex;background:rgba(1,18,50,0.88);border-top:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(16px);}
+        .stat-block{flex:1;padding:18px 22px;border-right:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;gap:12px;transition:background 0.2s;}
+        .stat-block:last-child{border-right:none;}
+        .stat-block:hover{background:rgba(255,255,255,0.04);}
+        .stat-icon-wrap{width:40px;height:40px;border-radius:10px;background:rgba(79,195,247,0.15);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+        .stat-text{display:flex;flex-direction:column;gap:2px;}
+        .stat-label{font-size:9.5px;font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:0.3px;line-height:1.3;text-transform:uppercase;}
+        .stat-value{font-size:20px;font-weight:800;color:#fff;line-height:1;}
+        .stat-unit{font-size:9.5px;font-weight:400;color:rgba(255,255,255,0.45);}
+        @media(max-width:768px){.hero-body{padding:50px 24px 24px;}.hero-stats-bar{flex-wrap:wrap;}.stat-block{flex:1 1 45%;border-bottom:1px solid rgba(255,255,255,0.07);}.scroll-cue{display:none;}}
+
+        /* ACTUALITÉS STRIP */
+        .actu-strip{padding:70px 0 80px;background:#fff;}
+        .actu-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+        .actu-header h2{font-size:2rem;color:#023e8a;font-weight:800;position:relative;}
+        .actu-header h2::after{content:'';display:block;width:60px;height:4px;background:#ffb703;border-radius:4px;margin-top:10px;}
+        .actu-see-all{background:#023e8a;color:white;border:none;padding:10px 24px;border-radius:40px;font-weight:700;cursor:pointer;font-family:inherit;font-size:0.9rem;transition:0.2s;text-decoration:none;display:inline-block;}
+        .actu-see-all:hover{background:#01497c;transform:translateY(-2px);}
+        .actu-scroll-wrapper{position:relative;}
+        .actu-cards-track{display:flex;gap:20px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+        .actu-cards-track::-webkit-scrollbar{display:none;}
+        .actu-card{flex:0 0 320px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.08);border:1px solid #eef2f6;scroll-snap-align:start;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;}
+        .actu-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,0,0,0.13);}
+        .actu-card-img{width:100%;height:200px;object-fit:cover;display:block;background:#d4eaf5;}
+        .actu-card-body{padding:20px;}
+        .actu-card-tag{display:inline-block;background:#e6f1fb;color:#185fa5;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;}
+        .actu-card-title{font-size:1rem;font-weight:700;color:#0a2b3e;line-height:1.4;margin-bottom:8px;}
+        .actu-card-date{font-size:0.78rem;color:#64748b;display:flex;align-items:center;gap:5px;margin-top:10px;}
+        .actu-nav-btns{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;}
+        .actu-nav-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid #023e8a;background:#fff;color:#023e8a;font-size:1rem;cursor:pointer;transition:0.2s;display:flex;align-items:center;justify-content:center;}
+        .actu-nav-btn:hover{background:#023e8a;color:white;}
+
+        /* FEATURES */
+        .features{padding:80px 0;background:#f8fafc;}
+        .section-title{text-align:center;font-size:2.2rem;margin-bottom:50px;color:#023e8a;position:relative;}
+        .section-title:after{content:'';width:70px;height:4px;background:#ffb703;display:block;margin:12px auto 0;border-radius:5px;}
+        .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;}
+        .card{background:#fff;border-radius:24px;padding:28px 20px;text-align:center;box-shadow:0 16px 28px -10px rgba(0,0,0,0.08);transition:0.3s;border:1px solid #eef2f6;}
+        .card:hover{transform:translateY(-7px);}
+        .card i{font-size:2.6rem;color:#0284c7;margin-bottom:16px;}
+        .card h3{font-size:1.4rem;margin-bottom:10px;}
+
+        /* ABOUT */
+        .about{padding:80px 0;background:#eef2fa;}
+        .about-grid{display:flex;gap:50px;align-items:center;flex-wrap:wrap;}
+        .about-text{flex:1;}
+        .about-text h2{font-size:2rem;color:#023e8a;margin-bottom:20px;}
+        .about-stats{flex:1;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;}
+        .stat-item{background:white;border-radius:28px;padding:24px;text-align:center;min-width:140px;}
+        .stat-number{font-size:2.4rem;font-weight:800;color:#ffb703;}
+
+        /* SERVICES */
+        .services{padding:80px 0;background:white;}
+        .services-list{
+            display:flex;
+            flex-wrap:wrap;
+            gap:22px;
+            justify-content:center;
+            margin-top: 50px;
+        }
+        .service-item{
+            background:#f8fafc;
+            border-radius:40px;padding:18px 32px;
+            display:flex;
+            align-items:center;gap:14px;border:1px solid #cbd5e1;}
+        .service-item i{
+            font-size:1.7rem;
+            text-align: left;
+            color:#0284c7;
+        }
+        .service-item span{font-weight:700;
+            text-align: left;
+            font-size:1rem;}
+
+        /* CONTACT */
+        .contact-section{padding:60px 0;background:#023047;color:white;}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;}
+        .newsletter input{padding:11px 18px;border-radius:50px;border:none;width:65%;font-family:inherit;}
+        .newsletter button{padding:11px 22px;background:#ffb703;border:none;border-radius:50px;font-weight:bold;cursor:pointer;}
+        .footer-bottom{text-align:center;padding:24px 0;border-top:1px solid #2c6e9e;margin-top:40px;font-size:0.85rem;}
+
+        /* OVERLAY PAGES */
+        .overlay-page{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#f0f9ff;z-index:2000;overflow-y:auto;}
+        .overlay-page.active{display:block;}
+        .page-header{background:linear-gradient(120deg,#023e8a,#0077b6);padding:22px 40px;color:white;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+        .page-header h1{font-size:1.8rem;margin:0;}
+        .close-page{background:rgba(255,255,255,0.2);border:none;color:white;font-size:1.5rem;cursor:pointer;width:44px;height:44px;border-radius:50%;transition:0.2s;}
+        .close-page:hover{background:#ffb703;color:#023047;}
+        .page-content{max-width:1400px;margin:0 auto;padding:30px;}
+        .news-grid,.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:36px;}
+        
+        /* PERFORMANCE PAGE STYLES - FULL WIDTH */
+        .perf-wrapper {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        /* Première image - pleine largeur */
+        .perf-hero-img {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            line-height: 0;
+        }
+        .perf-hero-img img {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        /* Titre KPI */
+        .kpi-section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            padding: 0 20px;
+        }
+        .kpi-section-title h2 {
+            font-size: 2.2rem;
+            color: #023e8a;
+            font-weight: 800;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .kpi-section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #ffb703;
+            border-radius: 4px;
+        }
+        /* Deuxième image - pleine largeur */
+        .production-image {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            line-height: 0;
+        }
+        .production-image img {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+        .production-caption {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+        .production-caption p {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #023e8a;
+            display: inline-block;
+            background: #e6f1fb;
+            padding: 10px 30px;
+            border-radius: 50px;
+        }
+        /* Trois images côte à côte */
+        .section-title-gallery {
+            text-align: center;
+            margin: 50px 0 35px;
+        }
+        .section-title-gallery h3 {
+            font-size: 1.8rem;
+            color: #023e8a;
+            font-weight: 700;
+        }
+        .gallery-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+        .gallery-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        .gallery-card:hover {
+            transform: translateY(-8px);
+        }
+        .gallery-card-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-card-caption {
+            padding: 18px 20px;
+            text-align: center;
+            background: white;
+        }
+        .gallery-card-caption p {
+            font-weight: 600;
+            color: #0a2b3e;
+            font-size: 1rem;
+            margin: 0;
+        }
+        @media (max-width: 900px) {
+            .gallery-three {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 20px;
+            }
+            .perf-hero-img img, .production-image img {
+                min-height: 250px;
+            }
+        }
+        
+        .stager-box{background:white;border-radius:28px;padding:32px;text-align:center;margin:28px 0;}
+        .pdf-upload-area{background:#eef2fa;border-radius:28px;padding:28px;margin-top:28px;border:2px dashed #0284c7;}
+        .pdf-item{background:white;border-radius:50px;padding:11px 18px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+        .btn-pdf{background:#0284c7;color:white;border:none;padding:7px 16px;border-radius:40px;cursor:pointer;font-weight:bold;}
+        .add-pdf{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;}
+        .add-pdf input,.add-pdf button{padding:9px 16px;border-radius:50px;border:1px solid #ccc;font-family:inherit;}
+        .add-pdf button{background:#ffb703;border:none;font-weight:bold;cursor:pointer;}
+
+        /* PROCEDES */
+        .procedes-blue-bg{background:linear-gradient(135deg,#0a4a7a,#0a6a9a);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 40px;}
+        .white-card{background:white;border-radius:28px;padding:18px;box-shadow:0 24px 48px rgba(0,0,0,0.2);max-width:95%;width:auto;margin:0 auto;}
+        .white-card img{max-width:100%;height:auto;display:block;border-radius:18px;object-fit:contain;max-height:70vh;}
+        .go-to-page-btn{background:#ffb703;color:#023047;border:none;padding:14px 36px;border-radius:50px;font-size:1rem;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:0.3s;margin-top:36px;}
+        .go-to-page-btn:hover{background:#ff9e00;transform:translateY(-3px);}
+
+        /* DETAILS */
+        .details-page{background:linear-gradient(135deg,#e8f4f8,#d4eaf5);min-height:100vh;padding:50px 36px;}
+        .main-section{max-width:1260px;margin:0 auto 36px;background:white;border-radius:28px;padding:44px;box-shadow:0 22px 44px rgba(0,0,0,0.09);}
+        .two-columns{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap;}
+        .image-col{flex:1;min-width:260px;text-align:center;}
+        .image-col img{width:100%;max-width:480px;height:auto;border-radius:22px;box-shadow:0 18px 32px rgba(0,0,0,0.14);}
+        .text-col{flex:1.5;min-width:260px;}
+        .section-title-main{font-size:1.7rem;color:#023e8a;margin-bottom:18px;font-weight:700;}
+        body.ltr .section-title-main{border-left:4px solid #ffb703;padding-left:18px;}
+        body.rtl .section-title-main{border-right:4px solid #ffb703;padding-right:18px;}
+        .text-col p{font-size:0.93rem;line-height:1.7;color:#2c5282;margin-bottom:13px;text-align:justify;}
+        .equipment-list{list-style:none;padding:0;margin:18px 0;}
+        .equipment-list li{padding:7px 0;position:relative;font-size:0.88rem;color:#2c5282;line-height:1.6;}
+        body.ltr .equipment-list li{padding-left:22px;}
+        body.rtl .equipment-list li{padding-right:22px;}
+        body.ltr .equipment-list li:before{content:"▹";position:absolute;left:0;color:#ffb703;}
+        body.rtl .equipment-list li:before{content:"◃";position:absolute;right:0;color:#ffb703;}
+        .highlight-box{background:#f0f7ff;padding:18px;border-radius:14px;margin:18px 0;}
+        body.ltr .highlight-box{border-left:4px solid #ffb703;}
+        body.rtl .highlight-box{border-right:4px solid #ffb703;}
+        .image-caption{margin-top:10px;font-size:0.78rem;color:#64748b;font-style:italic;}
+        @media(max-width:768px){.details-page{padding:24px 16px;}.main-section{padding:22px;}.two-columns{flex-direction:column;}}
+
+        /* ACTUALITÉS DETAIL PAGE */
+        #actuDetailPage{background:#f0f7ff;}
+        .actu-detail-wrap{max-width:1100px;margin:0 auto;padding:36px 28px;}
+        .actu-back-btn{display:inline-flex;align-items:center;gap:8px;background:#023e8a;color:white;border:none;padding:10px 22px;border-radius:40px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:30px;transition:0.2s;}
+        .actu-back-btn:hover{background:#01497c;transform:translateX(-3px);}
+        body.rtl .actu-back-btn:hover{transform:translateX(3px);}
+        .actu-detail-img{width:100%;height:320px;object-fit:cover;border-radius:22px;display:block;background:#b5d4f4;}
+        .actu-detail-meta{display:flex;gap:20px;margin:20px 0 10px;flex-wrap:wrap;}
+        .actu-meta-chip{display:flex;align-items:center;gap:6px;background:#e6f1fb;color:#185fa5;font-size:0.82rem;font-weight:600;padding:6px 14px;border-radius:30px;}
+        .actu-detail-title{font-size:1.7rem;font-weight:800;color:#023e8a;margin:14px 0 10px;line-height:1.25;}
+        .actu-detail-desc{font-size:1rem;color:#2c5282;line-height:1.75;margin-bottom:20px;}
+        .actu-voir-plus-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:2px solid #023e8a;color:#023e8a;padding:10px 24px;border-radius:40px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;transition:0.2s;}
+        .actu-voir-plus-btn:hover{background:#023e8a;color:white;}
+        .actu-full-section{display:none;margin-top:28px;}
+        .actu-full-section.open{display:block;}
+        .actu-full-layout{display:flex;gap:28px;align-items:flex-start;background:white;border-radius:22px;padding:28px;box-shadow:0 8px 28px rgba(0,0,0,0.08);border-left:4px solid #ffb703;}
+        body.rtl .actu-full-layout{border-left:none;border-right:4px solid #ffb703;}
+        .actu-full-img-col{flex-shrink:0;width:280px;}
+        .actu-full-img-col .actu-detail-img{width:100%;height:200px;border-radius:16px;}
+        .actu-full-text-col{flex:1;}
+        .actu-full-text-col p{font-size:0.97rem;color:#2c5282;line-height:1.8;margin-bottom:14px;}
+        .actu-full-text-col p:last-child{margin-bottom:0;}
+        .actu-full-text-col ul{padding-left:20px;margin:8px 0 14px;}
+        body.rtl .actu-full-text-col ul{padding-left:0;padding-right:20px;}
+        .actu-full-text-col ul li{font-size:0.95rem;color:#2c5282;line-height:1.7;margin-bottom:4px;}
+        @media(max-width:680px){.actu-full-layout{flex-direction:column;}.actu-full-img-col{width:100%;}}
+
+        /* DG MESSAGE STYLES */
+        .dg-message {
+            max-width: 900px;
+            margin: 0 auto 0 0;
+            text-align: left;
+            background: #f8fafc;
+            padding: 30px 35px;
+            border-radius: 28px;
+            border-left: 5px solid #ffb703;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        }
+        body.rtl .dg-message {
+            margin: 0 0 0 auto;
+            border-left: none;
+            border-right: 5px solid #ffb703;
+            text-align: right;
+        }
+        .central-div {
+            margin: 60px auto 0 auto;
+            max-width: 1100px;
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-radius: 48px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            border: 1px solid rgba(2,62,138,0.15);
+        }
+    </style>
+</head>
+<body class="ltr">
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo-area">
+                <div class="dual-logo">
+                    <img class="logo-image-main" id="mainLogoImg" src="image2.png" alt="Logo" onerror="this.style.display='none'">
+                    <img class="logo-secondary" id="secondaryLogoImg" src="OCP_Group.svg.png" alt="OCP" onerror="this.style.display='none'">
+                </div>
+                <div class="logo-text">
+                    <h2 data-key="company_name">Station de dessalement d'eau de mer par osmose inverse</h2>
+                    <p data-key="company_slogan">Performance & Durabilité</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-key="nav_home">Accueil</a></li>
+                <li><a href="#about" data-key="nav_about">À propos</a></li>
+                <li><a href="#services" data-key="nav_services">Services</a></li>
+                <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+                <li><a href="#" id="openProcedesBtn" class="special-nav" data-key="nav_procedes">Procédés</a></li>
+                <li><a href="#" id="openNewsBtn" class="special-nav" data-key="nav_news">Actualités</a></li>
+                <li><a href="#" id="openPerfBtn" class="special-nav" data-key="nav_perf">Performance</a></li>
+                <li><a href="#" id="openSafetyBtn" class="special-nav" data-key="nav_safety">HSE</a></li>
+                <li><a href="#" id="openStagerBtn" class="special-nav" data-key="nav_stager">Stagiaires</a></li>
+            </ul>
+            <div class="lang-switch">
+                <button class="lang-btn" data-lang="ar">عربية</button>
+                <button class="lang-btn active" data-lang="fr">Français</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+        <img class="hero-bg-img" id="heroBgImg" src="photo1.jpg" alt="Station PHOSBOUCRAA" onerror="this.style.background='linear-gradient(135deg,#012a36,#01497c)';this.style.display='block';">
+        <div class="hero-overlay"></div>
+        <div class="hero-body">
+            <p class="hero-eyebrow" data-key="hero_eyebrow">Bienvenue sur la plateforme</p>
+            <h1 class="hero-title">
+                <span data-key="hero_line1">Station de Dessalement</span><br>
+                <span class="accent" data-key="hero_line2">PHOSBOUCRAA</span>
+            </h1>
+            <div class="hero-green-bar"></div>
+            <p class="hero-desc" data-key="hero_desc">Excellence opérationnelle pour une production maîtrisée</p>
+        </div>
+        <div class="scroll-cue" aria-hidden="true">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+        <div class="hero-stats-bar">
+            <div class="stat-block">
+                <div class="stat-icon-wrap">💧</div>
+                <div class="stat-text">
+                    <div class="stat-label" data-key="stat1_label">Capacité Production Eau Douce</div>
+                    <div class="stat-value">2×2000<span class="stat-unit"> m³/j</span></div>
+                </div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-icon-wrap">🌊</div>
+                <div class="stat-text">
+                    <div class="stat-label" data-key="stat2_label">Capacité Production Eau de Mer</div>
+                    <div class="stat-value">17×300<span class="stat-unit"> m³/j</span></div>
+                </div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-icon-wrap">⚡</div>
+                <div class="stat-text">
+                    <div class="stat-label" data-key="stat3_label">Consommation Spécifique Eau Douce</div>
+                    <div class="stat-value">3,8<span class="stat-unit"> kWh/m³</span></div>
+                </div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-icon-wrap">✅</div>
+                <div class="stat-text">
+                    <div class="stat-label" data-key="stat4_label">Qualité Produit Eau Douce</div>
+                    <div class="stat-value">10<span class="stat-unit"> ppm</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTUALITÉS STRIP -->
+    <section class="actu-strip">
+        <div class="container">
+            <div class="actu-header">
+                <h2 data-key="actu_title">Actualités & Événements</h2>
+                <button class="actu-see-all" id="openActuPageBtn" data-key="actu_see_all">Voir tout</button>
+            </div>
+            <div class="actu-scroll-wrapper">
+                <div class="actu-cards-track" id="actuCardsTrack"></div>
+            </div>
+            <div class="actu-nav-btns">
+                <button class="actu-nav-btn" id="actuPrev" aria-label="Précédent"><i class="fas fa-chevron-left"></i></button>
+                <button class="actu-nav-btn" id="actuNext" aria-label="Suivant"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-key="features_title">Nos atouts</h2>
+            <div class="cards-grid">
+                <div class="card"><i class="fas fa-users"></i><h3 data-key="feature1_title">Équipe experte</h3><p data-key="feature1_desc">Compétences marocaines reconnues.</p></div>
+                <div class="card"><i class="fas fa-microchip"></i><h3 data-key="feature2_title">Tech avancée</h3><p data-key="feature2_desc">Osmose inverse de dernière génération.</p></div>
+                <div class="card"><i class="fas fa-seedling"></i><h3 data-key="feature3_title">Durabilité</h3><p data-key="feature3_desc">Protection environnementale.</p></div>
+                <div class="card"><i class="fas fa-tint"></i><h3 data-key="feature4_title">Haute qualité</h3><p data-key="feature4_desc">Normes internationales.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <h2 data-key="about_title">Expertise marocaine</h2>
+                <p data-key="about_p1">Leader dans le dessalement d'eau de mer.</p>
+                <p data-key="about_p2">Sécurité hydrique pour le Maroc 2030.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-item"><div class="stat-number">18+</div><div class="stat-label" data-key="stat_plants">Stations</div></div>
+                <div class="stat-item"><div class="stat-number">45K+</div><div class="stat-label" data-key="stat_beneficiaries">Bénéficiaires/jour</div></div>
+                <div class="stat-item"><div class="stat-number">20+</div><div class="stat-label" data-key="stat_experience">Années d'expérience</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES - MOT DU DG -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title" data-key="services_title">Mot de notre DG Mr Mohamed Hallouzi</h2>
+            <div class="dg-message">
+                <p style="font-size: 1.05rem; line-height: 1.7; color: #0a2b3e; margin-bottom: 20px;"></p>
+                <div style="margin-top: 25px; padding-top: 15px; border-top: 1px dashed #cbd5e1;">
+                    <p style="font-weight: 800; color: #023e8a; font-size: 1.1rem;">Mohamed Hallouzi</p>
+                    <p style="font-size: 0.85rem; color: #475569;">Directeur Général Phosboucraa</p>
+                </div>
+            </div>
+            <div class="services-list">
+                <div class="service-item"><i class="fas fa-faucet"></i><span data-key="service1">Approvisionnement</span></div>
+                <div class="service-item"><i class="fas fa-flask"></i><span data-key="service2">Qualité</span></div>
+                <div class="service-item"><i class="fas fa-recycle"></i><span data-key="service3">Durabilité</span></div>
+                <div class="service-item"><i class="fas fa-hard-hat"></i><span data-key="service4">Projets</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 data-key="contact_title">Contactez-nous</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <span data-key="address">Laayoune</span></p>
+                    <p><i class="fas fa-phone-alt"></i> +212 522 123 456</p>
+                    <p><i class="fas fa-envelope"></i> contact@desalement.ma</p>
+                </div>
+                <div class="newsletter">
+                    <h3 data-key="newsletter_title">Newsletter</h3>
+                    <p data-key="newsletter_text">Inscrivez-vous.</p>
+                    <div style="display:flex;gap:10px;margin-top:18px;">
+                        <input type="email" id="subsEmail" placeholder="email@example.com">
+                        <button id="subscribeBtn" data-key="subscribe_btn">S'abonner</button>
+                    </div>
+                    <div id="subscribeMsg"></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><p data-key="copyright">© 2026 Station de dessalement - Maroc</p></div>
+        </div>
+    </section>
+</main>
+
+<!-- OVERLAY PAGES -->
+<div id="newsPage" class="overlay-page">
+    <div class="page-header">
+        <h1><i class="fas fa-newspaper"></i> <span data-key="news_title">Actualités & Événements</span></h1>
+        <button class="close-page" data-close="newsPage"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="page-content">
+        <div id="newsGridFull" class="news-grid"></div>
+    </div>
+</div>
+
+<div id="actuDetailPage" class="overlay-page">
+    <div class="page-header">
+        <h1><i class="fas fa-calendar-alt"></i> <span id="actuDetailPageTitle">Détail</span></h1>
+        <button class="close-page" data-close="actuDetailPage"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="actu-detail-wrap">
+        <button class="actu-back-btn" id="actuBackBtn">
+            <i class="fas fa-arrow-left" id="backArrowIcon"></i> <span data-key="back_btn">Retour aux actualités</span>
+        </button>
+        <div id="actuDetailContent"></div>
+    </div>
+</div>
+
+<!-- PERFORMANCE PAGE - PREMIÈRE ET DEUXIÈME IMAGES PLEINE LARGEUR -->
+<div id="perfPage" class="overlay-page">
+    <div class="page-header">
+        <h1><i class="fas fa-chart-line"></i> <span data-key="perf_title">Performance</span></h1>
+        <button class="close-page" data-close="perfPage"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="page-content" style="padding:0; max-width:100%;">
+        <div class="perf-wrapper">
+            <!-- Première image - PLEINE LARGEUR -->
+            <div class="perf-hero-img">
+                <img src="ImageOCP.png" alt="Vue d'ensemble station" onerror="this.src='https://placehold.co/1920x600/023e8a/ffffff?text=STATION+DE+DESSALEMENT+PHOSBOUCRAA&fontsize=28'">
+            </div>
+            
+            <!-- Titre Indicateur Clé (KPI) -->
+            <div class="kpi-section-title">
+                <h2>Indicateur Clé (KPI)</h2>
+            </div>
+            
+            <!-- Deuxième image - PLEINE LARGEUR -->
+            <div class="production-image">
+                <img src="ImageOCP3.png" alt="Production eau douce" onerror="this.src='https://placehold.co/1920x500/0077be/ffffff?text=PRODUCTION+EAU+DOUCE%0A4000+m%C2%B3%2Fjour&fontsize=28'">
+            </div>
+            
+            
+            <!-- Trois images côte à côte -->
+            <div class="section-title-gallery">
+                <h3>Production eau douce</h3>
+            </div>
+            <div class="gallery-three">
+                <div class="gallery-card">
+                    <img class="gallery-card-img" src="MER JANVIER .png" alt="Salle des pompes" onerror="this.src='https://placehold.co/600x400/e2e8f0/023e8a?text=Unites+de+production'">
+                    <div class="gallery-card-caption"><p></i></p></div>
+                </div>
+                <div class="gallery-card">
+                    <img class="gallery-card-img" src="MER FEVRIER .png" alt="Membranes osmose" onerror="this.src='https://placehold.co/600x400/e2e8f0/023e8a?text=Technologie+membranes'">
+                    <div class="gallery-card-caption"><p></p></div>
+                </div>
+                <div class="gallery-card">
+                    <img class="gallery-card-img" src="MER MARS.png" alt="Contrôle commande" onerror="this.src='https://placehold.co/600x400/e2e8f0/023e8a?text=Supervision+avancee'">
+                    <div class="gallery-card-caption"><p></i> </p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="safetyPage" class="overlay-page">
+    <div class="page-header"><h1><i class="fas fa-shield-heart"></i> <span data-key="safety_title">Santé & Sécurité</span></h1><button class="close-page" data-close="safetyPage"><i class="fas fa-times"></i></button></div>
+    <div class="page-content"><div class="safety-grid">
+        <div class="safety-card"><i class="fas fa-hard-hat"></i><h3 data-key="safety1_title">Politique HSE</h3><p data-key="safety1_desc">OHSAS 45001, zéro accident.</p></div>
+        <div class="safety-card"><i class="fas fa-hand-holding-heart"></i><h3 data-key="safety2_title">Santé publique</h3><p data-key="safety2_desc">Contrôle quotidien OMS.</p></div>
+        <div class="safety-card"><i class="fas fa-leaf"></i><h3 data-key="safety3_title">Protection marine</h3><p data-key="safety3_desc">Rejet contrôlé.</p></div>
+    </div></div>
+</div>
+
+<div id="stagerPage" class="overlay-page">
+    <div class="page-header"><h1><i class="fas fa-graduation-cap"></i> <span data-key="stager_title">Plateforme Stagiaires</span></h1><button class="close-page" data-close="stagerPage"><i class="fas fa-times"></i></button></div>
+    <div class="page-content">
+        <div class="stager-box"><i class="fas fa-file-pdf" style="font-size:2.8rem;color:#d62828;"></i><h3 data-key="stager_info_title">Ressources</h3><p data-key="stager_desc">Documents complets sur la station.</p></div>
+        <div class="pdf-upload-area">
+            <h4><i class="fas fa-download"></i> <span data-key="pdf_library">Bibliothèque PDF</span></h4>
+            <div id="pdfListContainer"></div>
+            <div class="add-pdf">
+                <input type="text" id="pdfNameInput" placeholder="Nom du fichier">
+                <input type="file" id="pdfFileInput" accept=".pdf">
+                <button id="uploadPdfBtn"><i class="fas fa-upload"></i> <span data-key="upload_btn">Télécharger PDF</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="procedesPage" class="overlay-page">
+    <div class="page-header"><h1><i class="fas fa-industry"></i> <span data-key="procedes_title">Procédés de dessalement</span></h1><button class="close-page" data-close="procedesPage"><i class="fas fa-times"></i></button></div>
+    <div class="procedes-blue-bg">
+        <div class="white-card"><img id="mainProcedesImage" src="image14.png" alt="Procédés"></div>
+        <button class="go-to-page-btn" id="openDetailsPageBtn">
+            <i class="fas fa-arrow-left"></i> <span data-key="go_to_details">En savoir plus</span> <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<div id="detailsPage" class="overlay-page">
+    <div class="page-header"><h1><i class="fas fa-microchip"></i> <span data-key="details_title">Unité d'Osmose Inverse</span></h1><button class="close-page" data-close="detailsPage"><i class="fas fa-times"></i></button></div>
+    <div class="details-page">
+        <div class="main-section">
+            <div class="two-columns">
+                <div class="image-col"><img id="detailsImg1" src="forage.jpeg" alt="Forages"><div class="image-caption" data-key="caption_forages">🔧 Forages et captage d'eau brute</div></div>
+                <div class="text-col">
+                    <h2 class="section-title-main" data-key="forages_title">Prise d'Eau et Forages</h2>
+                    <p data-key="forages_p1">La prise d'eau de la station est assurée par un ensemble de forages destinés à capter l'eau brute et à alimenter les différentes installations de traitement et de production.</p>
+                    <p data-key="forages_p2">L'installation comprend 17 forages répartis en deux zones :</p>
+                    <ul class="equipment-list"><li data-key="forages_li1">Zone Sud : 11 forages.</li><li data-key="forages_li2">Zone Nord : 6 forages.</li></ul>
+                    <p data-key="forages_p3">Les forages assurent un débit moyen d'environ 220 m³/h par forage.</p>
+                    <div class="highlight-box"><strong>💧 Rôle stratégique :</strong> Approvisionnement continu en eau brute de toutes les unités du site.</div>
+                </div>
+            </div>
+        </div>
+        <div class="main-section">
+            <div class="two-columns">
+                <div class="image-col"><img id="detailsImg2" src="image de unité.jpeg" alt="Osmose"><div class="image-caption" data-key="caption_osmose">⚡ Technologie d'osmose inverse</div></div>
+                <div class="text-col">
+                    <h2 class="section-title-main" data-key="osmose_title">Unité d'Osmose Inverse</h2>
+                    <p data-key="osmose_p1">L'unité d'osmose inverse constitue l'étape principale de dessalement de l'eau, réduisant la salinité à travers des membranes semi-perméables sous haute pression.</p>
+                    <ul class="equipment-list">
+                        <li data-key="osmose_li1">Pompe HP 1er pass : 233 m³/h à 67 bars, moteur 400 kW.</li>
+                        <li data-key="osmose_li2">Pompe HP 2ème pass : 98 m³/h sous 15 bars, moteur 55 kW.</li>
+                        <li data-key="osmose_li3">Turbine Pelton 223 kW pour récupération d'énergie hydraulique.</li>
+                        <li data-key="osmose_li4">302 membranes polyamide en 2 pass (1er : 32 tubes×7 membranes ; 2ème : 13 tubes×6 membranes).</li>
+                    </ul>
+                    <div class="highlight-box"><strong>🎯 Objectif :</strong> Production d'eau dessalée selon les exigences de qualité et de performance énergétique.</div>
+                </div>
+            </div>
+        </div>
+        <div class="main-section">
+            <div class="two-columns">
+                <div class="image-col"><img id="detailsImg3" src="image poste de Prétraitement .jpeg" alt="Prétraitement"><div class="image-caption" data-key="caption_pretreat">🌊 Système de filtration</div></div>
+                <div class="text-col">
+                    <h2 class="section-title-main" data-key="pretreat_title">Prétraitement de l'eau de mer</h2>
+                    <p data-key="pretreat_p1">Le poste de prétraitement prépare l'eau brute avant son admission vers l'unité d'osmose inverse : réduction des MES, protection des membranes contre l'encrassement.</p>
+                    <ul class="equipment-list">
+                        <li data-key="pretreat_li1">3 pompes d'eau brute.</li>
+                        <li data-key="pretreat_li2">2 pompes de lavage pour le nettoyage des filtres.</li>
+                        <li data-key="pretreat_li3">10 filtres à sable : 5 bicouches + 5 tricouches OFSY, Ø 2500 mm, surface 4,91 m².</li>
+                        <li data-key="pretreat_li4">Microfiltre 5 µm pour filtration fine.</li>
+                        <li data-key="pretreat_li5">Injection séquestrant + métabisulfite de sodium.</li>
+                    </ul>
+                    <div class="highlight-box"><strong>💧 Rôle essentiel :</strong> Garantir la stabilité du procédé et préserver les performances des membranes.</div>
+                </div>
+            </div>
+        </div>
+        <div class="main-section">
+            <div class="two-columns">
+                <div class="image-col"><img id="detailsImg4" src="image de stockage et distribution.jpeg" alt="Stockage"><div class="image-caption" data-key="caption_storage">Stockage et distribution</div></div>
+                <div class="text-col">
+                    <h2 class="section-title-main" data-key="storage_title">Post-traitement et distribution</h2>
+                    <p data-key="storage_p1">Le poste de stockage garantit la continuité de distribution de l'eau dessalée vers tous les utilisateurs du site.</p>
+                    <ul class="equipment-list">
+                        <li data-key="storage_li1">Tank A : 15 000 m³.</li>
+                        <li data-key="storage_li2">Tank B : 15 000 m³.</li>
+                        <li data-key="storage_li3">Alimentation : ancienne laverie, nouvelle laverie, laboratoire, service DCI.</li>
+                    </ul>
+                    <div class="highlight-box"><strong>🎯 Rôle stratégique :</strong> Sécurisation de l'approvisionnement et stabilité opérationnelle.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true});
+
+/* ============================================================
+   ========== IMAGES PATHS ==========
+   ============================================================ */
+const siteImages = {
+    mainLogo: "image2.png",
+    secondaryLogo: "OCP_Group.svg.png",
+    heroBackground: "photo1.jpg",
+    procedesDiagram: "image14.png",
+    details_forages: "forage.jpeg",
+    details_osmose: "image de unité.jpeg",
+    details_pretreatment: "image poste de Prétraitement .jpeg",
+    details_storage: "image de stockage et distribution.jpeg",
+    actuImages: {
+        11: "VISITE D’ECHANGE.jpeg",
+        12: "forager.jpg",
+        15: "ChatGPT Image 21 mai 2026, 23_38_44.png",
+        16: "ChatGPT Image 21 mai 2026, 23_51_05.png"
+    }
+};
+
+function applySiteImages() {
+    const mainLogoImg = document.getElementById('mainLogoImg');
+    if (mainLogoImg && siteImages.mainLogo) mainLogoImg.src = siteImages.mainLogo;
+    const secondaryLogoImg = document.getElementById('secondaryLogoImg');
+    if (secondaryLogoImg && siteImages.secondaryLogo) secondaryLogoImg.src = siteImages.secondaryLogo;
+    const heroImg = document.getElementById('heroBgImg');
+    if (heroImg && siteImages.heroBackground) heroImg.src = siteImages.heroBackground;
+    const procedesImg = document.getElementById('mainProcedesImage');
+    if (procedesImg && siteImages.procedesDiagram) procedesImg.src = siteImages.procedesDiagram;
+    const details1 = document.getElementById('detailsImg1');
+    if (details1 && siteImages.details_forages) details1.src = siteImages.details_forages;
+    const details2 = document.getElementById('detailsImg2');
+    if (details2 && siteImages.details_osmose) details2.src = siteImages.details_osmose;
+    const details3 = document.getElementById('detailsImg3');
+    if (details3 && siteImages.details_pretreatment) details3.src = siteImages.details_pretreatment;
+    const details4 = document.getElementById('detailsImg4');
+    if (details4 && siteImages.details_storage) details4.src = siteImages.details_storage;
+}
+applySiteImages();
+
+/* ============ PERFORMANCE PAGE ============ */
+function renderPerfPage() {
+    console.log("Performance page rendered");
+}
+
+/* ============ ACTUALITÉS DATA ============ */
+let actuData = [
+    {
+        id:11, tag:'Visite technique', tagAr:'زيارة تقنية', tagEn:'Technical visit',
+        title:'Visite d\'échange à la station de dessalement de l\'ONEP d\'EL MARSA – Laâyoune',
+        titleAr:'زيارة تبادل إلى محطة تحلية المياه التابعة للمكتب الوطني للكهرباء والماء الصالح للشرب بالمرسى – العيون',
+        titleEn:'Exchange visit to the ONEP EL MARSA desalination plant – Laâyoune',
+        date:'2026', lieu:'Station ONEP EL MARSA, Laâyoune',
+        lieuAr:'محطة المكتب الوطني المرسى، العيون', lieuEn:'ONEP EL MARSA Station, Laâyoune',
+        desc:'Une visite technique effectuée dans le cadre du partage d\'expériences et du renforcement des échanges techniques entre les équipes d\'exploitation et de maintenance.',
+        descAr:'زيارة تقنية أُجريت في إطار تبادل الخبرات وتعزيز التبادلات التقنية بين فرق التشغيل والصيانة.',
+        descEn:'A technical visit carried out as part of sharing experience and strengthening technical exchanges between operations and maintenance teams.',
+        fullText:`<p>Une visite technique a été effectuée à la station de dessalement de l'ONEP dans le cadre du partage d'expériences et du renforcement des échanges techniques entre les équipes d'exploitation et de maintenance.</p><p>Cette visite a été réalisée en présence des responsables des différents corps de métier : production, mécanique, électrique, HSE, performance et process.</p><p>Cette rencontre a permis d'échanger autour des méthodes d'exploitation, des stratégies de maintenance ainsi que du suivi des performances opérationnelles des installations de dessalement.</p><p>La visite a également permis d'effectuer une tournée complète des différentes étapes du process de dessalement, depuis la prise d'eau, le prétraitement, les unités d'osmose inverse RO, jusqu'aux systèmes de post-traitement et de distribution.</p><p>Les échanges ont aussi porté sur les systèmes de récupération d'énergie PX, leurs conditions d'exploitation, ainsi que les performances énergétiques associées.</p><p>Cette rencontre s'inscrit dans une démarche de coopération technique, de développement des compétences et de partage des bonnes pratiques d'exploitation.</p>`,
+        fullTextAr:`<p>تمت زيارة تقنية إلى محطة تحلية مياه المكتب الوطني في إطار تبادل الخبرات وتعزيز التبادلات التقنية بين فرق التشغيل والصيانة.</p><p>أُنجزت هذه الزيارة بحضور المسؤولين عن مختلف التخصصات المهنية: الإنتاج، الميكانيك، الكهرباء، السلامة والبيئة، الأداء والعمليات.</p><p>أتاحت هذه اللقاء تبادل الأفكار حول أساليب التشغيل واستراتيجيات الصيانة ومتابعة الأداء التشغيلي لمنشآت التحلية.</p><p>كما أتاحت الزيارة جولة كاملة عبر مختلف مراحل عملية التحلية، من نقطة أخذ المياه، والمعالجة المسبقة، ووحدات التناضح العكسي RO، إلى أنظمة المعالجة اللاحقة والتوزيع.</p><p>تطرقت المناقشات أيضاً إلى أنظمة استرداد الطاقة PX وظروف تشغيلها والأداء الطاقي المرتبط بها.</p><p>تندرج هذه اللقاء ضمن مقاربة التعاون التقني وتطوير الكفاءات وتبادل أفضل الممارسات التشغيلية.</p>`,
+        fullTextEn:`<p>A technical visit was carried out at the ONEP desalination station as part of sharing experiences and strengthening technical exchanges between operations and maintenance teams.</p><p>The visit was conducted in the presence of managers from different professional fields: production, mechanical, electrical, HSE, performance and process.</p><p>This meeting allowed exchanges on exploitation methods, maintenance strategies and operational performance monitoring of desalination facilities.</p><p>The visit also included a complete tour of the different stages of the desalination process, from water intake, pre-treatment, RO reverse osmosis units, to post-treatment and distribution systems.</p><p>Discussions also covered PX energy recovery systems, their operating conditions and associated energy performance.</p><p>This meeting is part of a technical cooperation approach, skills development and sharing of best operating practices.</p>`,
+        imgPath: siteImages.actuImages[11] || null
+    },
+    {
+        id:12, tag:'Digitalisation', tagAr:'الرقمنة', tagEn:'Digitalisation',
+        title:'Digitalisation des forages', titleAr:'رقمنة الآبار', titleEn:'Digitalisation of boreholes',
+        date:'2026', lieu:'Station PHOSBOUCRAA, Laâyoune',
+        lieuAr:'محطة PHOSBOUCRAA، العيون', lieuEn:'PHOSBOUCRAA Station, Laâyoune',
+        desc:'Mise en service d\'un système de commande à distance des 17 forages depuis le DCS central pour moderniser la supervision des installations.',
+        descAr:'تشغيل نظام للتحكم عن بُعد في الآبار الـ17 من خلال DCS المركزي لتحديث الإشراف على المنشآت.',
+        descEn:'Commissioning of a remote control system for 17 boreholes from the central DCS to modernise facility supervision.',
+        fullText:`<p>Dans le cadre de la modernisation des installations, un système de commande à distance des 17 forages a été mis en service depuis le DCS central.</p><p>Cette réalisation permet désormais le pilotage, la supervision et le suivi opérationnel des forages à distance sans déplacement vers les sites éloignés.</p><p>Le projet contribue à :</p><ul><li>Améliorer la réactivité opérationnelle</li><li>Renforcer la continuité d'exploitation</li><li>Optimiser le suivi des équipements</li><li>Réduire les temps d'intervention</li><li>Moderniser la supervision des installations</li></ul><p>Cette évolution représente une étape importante dans la digitalisation et l'optimisation des systèmes de production et d'alimentation en eau.</p>`,
+        fullTextAr:`<p>في إطار تحديث المنشآت، تم تشغيل نظام للتحكم عن بُعد في الآبار الـ17 من خلال DCS المركزي.</p><p>يُتيح هذا الإنجاز الآن التوجيه والإشراف والمتابعة التشغيلية للآبار عن بُعد دون الحاجة للتنقل إلى المواقع البعيدة.</p><p>يُسهم المشروع في :</p><ul><li>تحسين الاستجابة التشغيلية</li><li>تعزيز استمرارية التشغيل</li><li>تحسين متابعة المعدات</li><li>تقليص أوقات التدخل</li><li>تحديث الإشراف على المنشآت</li></ul><p>يمثل هذا التطور خطوة مهمة في رقمنة وتحسين أنظمة الإنتاج وتوفير المياه.</p>`,
+        fullTextEn:`<p>As part of facility modernisation, a remote control system for 17 boreholes has been commissioned from the central DCS.</p><p>This achievement now enables remote piloting, supervision and operational monitoring of boreholes without travelling to remote sites.</p><p>The project contributes to:</p><ul><li>Improving operational responsiveness</li><li>Strengthening continuity of operations</li><li>Optimising equipment monitoring</li><li>Reducing intervention times</li><li>Modernising facility supervision</li></ul><p>This development represents an important step in the digitalisation and optimisation of water production and supply systems.</p>`,
+        imgPath: siteImages.actuImages[12] || null
+    },
+    {
+        id:15, tag:'Maintenance', tagAr:'الصيانة', tagEn:'Maintenance',
+        title:'Changement des membranes',
+        titleAr:'تغيير الأغشية',
+        titleEn:'Membrane replacement',
+        date:'juillet 2025', lieu:'Station PHOSBOUCRAA, Laâyoune',
+        lieuAr:'محطة PHOSBOUCRAA، العيون', lieuEn:'PHOSBOUCRAA Station, Laâyoune',
+        desc:'Réalisation du changement complet des membranes de la ligne A et partiel de la ligne B – 1er pass & 2ème pass',
+        descAr:'إجراء تغيير كامل لأغشية الخط A وجزئي للخط B – المرور الأول والمرور الثاني',
+        descEn:'Complete replacement of line A membranes and partial replacement of line B – 1st pass & 2nd pass',
+        fullText:`<p><strong>Réalisation du changement complet des membranes de la ligne A et partiel de la ligne B – 1er pass & 2ème pass</strong></p>
+        <p>Dans le cadre des actions d'amélioration et de modernisation de la station de dessalement, une opération majeure de remplacement des membranes d'osmose inverse a été réalisée durant la période allant du 01/07/2025 au 30/07/2025 sous la supervision du Service Production – Planification & Préparation et pilotée par M. EDDIHINE ALI.</p>
+        <p>Cette intervention a concerné le remplacement de 400 membranes, réparties entre 300 membranes du 1er pass et 100 membranes du 2ème pass, pour un coût global estimé à 2.11 MDH. Cette opération représente une étape importante dans la modernisation des installations, sachant qu'aucun remplacement global de ce type n'avait été réalisé depuis 2006.</p>
+        <p>Les résultats obtenus après intervention ont montré une amélioration significative des performances de l'unité. Le débit de sortie de la ligne est passé de 45 m3/h à 90 m3/h, traduisant une nette amélioration de la capacité de production. Par ailleurs, la qualité de l'eau produite a été fortement améliorée grâce à la réduction de la teneur en chlorures (Cl-) au niveau du 1er pass, passant de 1300 ppm à 50 ppm.</p>
+        <p>Cette opération a permis d'améliorer simultanément la performance énergétique, le rendement des équipements ainsi que la qualité de l'eau dessalée produite par la station.</p>`,
+        fullTextAr:`<p><strong>إجراء تغيير كامل لأغشية الخط A وجزئي للخط B – المرور الأول والمرور الثاني</strong></p>
+        <p>في إطار أعمال تحسين وتحديث محطة التحلية، تم تنفيذ عملية كبرى لاستبدال أغشية التناضح العكسي خلال الفترة من 01/07/2025 إلى 30/07/2025 تحت إشراف خدمة الإنتاج – التخطيط والتحضير، بقيادة السيد الدحين علي.</p>
+        <p>هذا التدخل شمل استبدال 400 غشاء، موزعة بين 300 غشاء للمرور الأول و100 غشاء للمرور الثاني، بتكلفة إجمالية تقدر بـ 2.11 مليون درهم. تمثل هذه العملية خطوة مهمة في تحديث المنشآت، علماً أنه لم يتم تنفيذ أي استبدال شامل من هذا النوع منذ عام 2006.</p>
+        <p>أظهرت النتائج التي تم الحصول عليها بعد التدخل تحسناً كبيراً في أداء الوحدة. ارتفع معدل تدفق الخط من 45 متر مكعب في الساعة إلى 90 متر مكعب في الساعة، مما يعكس تحسناً ملحوظاً في الطاقة الإنتاجية. كما تم تحسين جودة المياه المنتجة بشكل كبير من خلال تقليل محتوى الكلوريدات عند مستوى المرور الأول، من 1300 جزء في المليون إلى 50 جزء في المليون.</p>
+        <p>ساهمت هذه العملية في تحسين أداء الطاقة وكفاءة المعدات وجودة المياه المحلاة التي تنتجها المحطة.</p>`,
+        fullTextEn:`<p><strong>Complete replacement of line A membranes and partial replacement of line B – 1st pass & 2nd pass</strong></p>
+        <p>As part of the improvement and modernization actions of the desalination plant, a major reverse osmosis membrane replacement operation was carried out from 01/07/2025 to 30/07/2025 under the supervision of the Production Department – Planning & Preparation and led by Mr. EDDIHINE ALI.</p>
+        <p>This intervention involved the replacement of 400 membranes, divided into 300 membranes for the 1st pass and 100 membranes for the 2nd pass, for an estimated total cost of 2.11 MDH. This operation represents an important step in the modernization of the facilities, knowing that no global replacement of this type had been carried out since 2006.</p>
+        <p>The results obtained after intervention showed a significant improvement in the unit's performance. The line outlet flow increased from 45 m3/h to 90 m3/h, reflecting a clear improvement in production capacity. Furthermore, the quality of the produced water was greatly improved by reducing the chloride content at the 1st pass level, from 1300 ppm to 50 ppm.</p>
+        <p>This operation simultaneously improved energy performance, equipment efficiency and the quality of the desalinated water produced by the plant.</p>`,
+        imgPath: siteImages.actuImages[15] || null
+    },
+    {
+        id:16, tag:'Infrastructure', tagAr:'البنية التحتية', tagEn:'Infrastructure',
+        title:'Renforcement des infrastructures',
+        titleAr:'تعزيز البنية التحتية',
+        titleEn:'Infrastructure reinforcement',
+        date:'juin 2025', lieu:'Station PHOSBOUCRAA, Laâyoune',
+        lieuAr:'محطة PHOSBOUCRAA، العيون', lieuEn:'PHOSBOUCRAA Station, Laâyoune',
+        desc:'Renforcement et modernisation des infrastructures ainsi que du support des équipements des installations de station dessalement',
+        descAr:'تعزيز وتحديث البنى التحتية ودعم معدات محطة التحلية',
+        descEn:'Reinforcement and modernization of infrastructures and equipment support of the desalination plant facilities',
+        fullText:`<p><strong>Renforcement et modernisation des infrastructures ainsi que du support des équipements des installations de station dessalement</strong></p>
+        <p>Dans le cadre de la modernisation des installations de dessalement, un programme global a été mis en place afin d'améliorer la fiabilité et la performance des systèmes de production.</p>
+        <p>Ce programme concerne la mise à niveau des infrastructures techniques, notamment les réseaux hydrauliques et électriques, ainsi que les ouvrages et équipements de la station, afin d'assurer une exploitation plus stable et sécurisée.</p>
+        <p>Il inclut également l'optimisation du support des équipements à travers la maintenance préventive et prédictive, le suivi des paramètres de fonctionnement et la gestion des interventions techniques. Ces actions permettent d'améliorer la disponibilité des équipements critiques et de réduire les arrêts non planifiés.</p>
+        <p>L'ensemble de ces mesures contribue à sécuriser la production, optimiser les performances et garantir la durabilité des installations de dessalement.</p>`,
+        fullTextAr:`<p><strong>تعزيز وتحديث البنى التحتية ودعم معدات محطة التحلية</strong></p>
+        <p>في إطار تحديث منشآت التحلية، تم وضع برنامج شامل لتحسين موثوقية وأداء أنظمة الإنتاج.</p>
+        <p>يتعلق هذا البرنامج بتطوير البنى التحتية التقنية، ولا سيما الشبكات الهيدروليكية والكهربائية، وكذلك منشآت ومعدات المحطة، لضمان تشغيل أكثر استقراراً وأمناً.</p>
+        <p>يتضمن أيضاً تحسين دعم المعدات من خلال الصيانة الوقائية والتنبؤية، ومتابعة معايير التشغيل، وإدارة التدخلات التقنية. تسمح هذه الإجراءات بتحسين توافر المعدات الحيوية وتقليل التوقفات غير المخطط لها.</p>
+        <p>تساهم جميع هذه الإجراءات في تأمين الإنتاج، وتحسين الأداء، وضمان استدامة منشآت التحلية.</p>`,
+        fullTextEn:`<p><strong>Reinforcement and modernization of infrastructures and equipment support of the desalination plant facilities</strong></p>
+        <p>As part of the modernization of desalination facilities, a comprehensive program has been established to improve the reliability and performance of production systems.</p>
+        <p>This program concerns the upgrading of technical infrastructures, including hydraulic and electrical networks, as well as the structures and equipment of the plant, to ensure more stable and secure operation.</p>
+        <p>It also includes the optimization of equipment support through preventive and predictive maintenance, monitoring of operating parameters and management of technical interventions. These actions improve the availability of critical equipment and reduce unplanned downtime.</p>
+        <p>All of these measures contribute to securing production, optimizing performance and ensuring the sustainability of desalination facilities.</p>`,
+        imgPath: siteImages.actuImages[16] || null
+    }
+];
+
+function getActuImageSrc(actu) {
+    return actu.imgPath && actu.imgPath !== "" ? actu.imgPath : "https://placehold.co/600x400/e2e8f0/475569?text=No+Image";
+}
+
+function renderActuStrip() {
+    const track = document.getElementById('actuCardsTrack');
+    if (!track) return;
+    track.innerHTML = actuData.map(a => {
+        const tag = currentLang === 'ar' ? (a.tagAr||a.tag) : currentLang === 'en' ? (a.tagEn||a.tag) : a.tag;
+        const title = currentLang === 'ar' ? (a.titleAr||a.title) : currentLang === 'en' ? (a.titleEn||a.title) : a.title;
+        const imgSrc = getActuImageSrc(a);
+        return `
+        <div class="actu-card" data-id="${a.id}" onclick="openActuDetail(${a.id})">
+            <img class="actu-card-img" src="${imgSrc}" alt="Image actu" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=No+Image'">
+            <div class="actu-card-body">
+                <span class="actu-card-tag">${tag}</span>
+                <div class="actu-card-title">${title}</div>
+                <div class="actu-card-date"><i class="fas fa-calendar-alt"></i> ${a.date}</div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function renderActuGrid() {
+    const grid = document.getElementById('newsGridFull');
+    if (!grid) return;
+    grid.innerHTML = actuData.map(a => {
+        const tag = currentLang === 'ar' ? (a.tagAr||a.tag) : currentLang === 'en' ? (a.tagEn||a.tag) : a.tag;
+        const title = currentLang === 'ar' ? (a.titleAr||a.title) : currentLang === 'en' ? (a.titleEn||a.title) : a.title;
+        const desc = currentLang === 'ar' ? (a.descAr||a.desc) : currentLang === 'en' ? (a.descEn||a.desc) : a.desc;
+        const imgSrc = getActuImageSrc(a);
+        return `
+        <div class="news-card" style="cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;" onclick="openActuDetail(${a.id})">
+            <img src="${imgSrc}" style="width:100%; height:180px; object-fit:cover; border-radius:16px; margin-bottom:12px;" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=No+Image'">
+            <span style="display:inline-block;background:#e6f1fb;color:#185fa5;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px;text-transform:uppercase;">${tag}</span>
+            <h3 style="font-size:1.05rem;margin-bottom:8px;color:#023e8a;">${title}</h3>
+            <p style="font-size:0.82rem;color:#64748b;margin-bottom:8px;"><i class="fas fa-calendar-alt"></i> ${a.date}</p>
+            <p style="font-size:0.88rem;color:#2c5282;line-height:1.6;">${desc}</p>
+        </div>`;
+    }).join('');
+}
+
+function openActuDetail(id) {
+    const a = actuData.find(x => x.id === id);
+    if (!a) return;
+    const tag = currentLang === 'ar' ? (a.tagAr||a.tag) : currentLang === 'en' ? (a.tagEn||a.tag) : a.tag;
+    const title = currentLang === 'ar' ? (a.titleAr||a.title) : currentLang === 'en' ? (a.titleEn||a.title) : a.title;
+    const desc = currentLang === 'ar' ? (a.descAr||a.desc) : currentLang === 'en' ? (a.descEn||a.desc) : a.desc;
+    const lieu = currentLang === 'ar' ? (a.lieuAr||a.lieu) : currentLang === 'en' ? (a.lieuEn||a.lieu) : a.lieu;
+    const fullText = currentLang === 'ar' ? (a.fullTextAr||a.fullText) : currentLang === 'en' ? (a.fullTextEn||a.fullText) : a.fullText;
+    const imgSrc = getActuImageSrc(a);
+    const voirPlusLabel = currentLang === 'ar' ? 'عرض المزيد' : currentLang === 'en' ? 'View more' : 'Voir plus';
+    const voirMoinsLabel = currentLang === 'ar' ? 'عرض أقل' : currentLang === 'en' ? 'View less' : 'Voir moins';
+    document.getElementById('actuDetailPageTitle').textContent = tag + ' — ' + a.date;
+    const content = document.getElementById('actuDetailContent');
+    content.innerHTML = `
+        <img class="actu-detail-img" src="${imgSrc}" alt="Image actu" onerror="this.src='https://placehold.co/800x400/e2e8f0/475569?text=No+Image'">
+        <div class="actu-detail-meta">
+            <div class="actu-meta-chip"><i class="fas fa-calendar-alt"></i> ${a.date}</div>
+            <div class="actu-meta-chip"><i class="fas fa-map-marker-alt"></i> ${lieu}</div>
+            <span style="display:inline-flex;align-items:center;background:#e6f1fb;color:#185fa5;font-size:0.82rem;font-weight:700;padding:6px 14px;border-radius:30px;">${tag}</span>
+        </div>
+        <div class="actu-detail-title">${title}</div>
+        <div class="actu-detail-desc">${desc}</div>
+        <button class="actu-voir-plus-btn" id="voirPlusBtn" onclick="toggleVoirPlus(this,'${voirPlusLabel}','${voirMoinsLabel}')">
+            <i class="fas fa-plus-circle"></i> ${voirPlusLabel}
+        </button>
+        <div class="actu-full-section" id="actuFullSection">
+            <div class="actu-full-layout">
+                <div class="actu-full-img-col">
+                    <img class="actu-detail-img" src="${imgSrc}" alt="Image actu" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=No+Image'">
+                </div>
+                <div class="actu-full-text-col">${fullText}</div>
+            </div>
+        </div>
+    `;
+    showPage('actuDetailPage');
+}
+
+function toggleVoirPlus(btn, openLabel, closeLabel) {
+    const sec = document.getElementById('actuFullSection');
+    const open = sec.classList.toggle('open');
+    btn.innerHTML = open ? `<i class="fas fa-minus-circle"></i> ${closeLabel}` : `<i class="fas fa-plus-circle"></i> ${openLabel}`;
+}
+
+/* PAGES MANAGEMENT */
+const pages = {
+    newsPage: document.getElementById('newsPage'),
+    actuDetailPage: document.getElementById('actuDetailPage'),
+    perfPage: document.getElementById('perfPage'),
+    safetyPage: document.getElementById('safetyPage'),
+    stagerPage: document.getElementById('stagerPage'),
+    procedesPage: document.getElementById('procedesPage'),
+    detailsPage: document.getElementById('detailsPage')
+};
+
+function showPage(id) {
+    if (pages[id]) { pages[id].classList.add('active'); document.body.style.overflow = 'hidden'; }
+}
+function hidePage(id) {
+    if (pages[id]) { pages[id].classList.remove('active'); document.body.style.overflow = ''; }
+}
+
+document.getElementById('openNewsBtn')?.addEventListener('click', e => { e.preventDefault(); renderActuGrid(); showPage('newsPage'); });
+document.getElementById('openActuPageBtn')?.addEventListener('click', () => { renderActuGrid(); showPage('newsPage'); });
+document.getElementById('openPerfBtn')?.addEventListener('click', e => { e.preventDefault(); renderPerfPage(); showPage('perfPage'); });
+document.getElementById('openSafetyBtn')?.addEventListener('click', e => { e.preventDefault(); showPage('safetyPage'); });
+document.getElementById('openStagerBtn')?.addEventListener('click', e => { e.preventDefault(); showPage('stagerPage'); renderPdfList(); });
+document.getElementById('openProcedesBtn')?.addEventListener('click', e => { e.preventDefault(); showPage('procedesPage'); });
+document.getElementById('openDetailsPageBtn')?.addEventListener('click', () => showPage('detailsPage'));
+
+document.querySelectorAll('.close-page').forEach(btn => {
+    btn.addEventListener('click', () => {
+        for (let id in pages) if (pages[id]?.classList.contains('active')) hidePage(id);
+    });
+});
+
+document.getElementById('actuBackBtn')?.addEventListener('click', () => {
+    hidePage('actuDetailPage');
+    renderActuGrid();
+    showPage('newsPage');
+});
+
+function updateBackArrow() {
+    const icon = document.getElementById('backArrowIcon');
+    if (icon) icon.className = currentLang === 'ar' ? 'fas fa-arrow-right' : 'fas fa-arrow-left';
+}
+
+const track = document.getElementById('actuCardsTrack');
+if(track) {
+    document.getElementById('actuPrev')?.addEventListener('click', () => { track.scrollBy({left:-340,behavior:'smooth'}); });
+    document.getElementById('actuNext')?.addEventListener('click', () => { track.scrollBy({left:340,behavior:'smooth'}); });
+}
+
+/* PDF MANAGEMENT */
+let pdfFiles = JSON.parse(localStorage.getItem('stager_pdfs') || '[]');
+function renderPdfList() {
+    const c = document.getElementById('pdfListContainer');
+    if (!c) return;
+    if (!pdfFiles.length) { c.innerHTML = '<p>📄 Aucun fichier PDF.</p>'; return; }
+    c.innerHTML = pdfFiles.map((p, i) => `<div class="pdf-item"><span><i class="fas fa-file-pdf"></i> ${p.name}</span><button class="btn-pdf" onclick="dlPdf(${i})"><i class="fas fa-download"></i> Télécharger</button></div>`).join('');
+}
+function dlPdf(i) { const a = document.createElement('a'); a.href = pdfFiles[i].data; a.download = pdfFiles[i].name; a.click(); }
+document.getElementById('uploadPdfBtn')?.addEventListener('click', () => {
+    const fi = document.getElementById('pdfFileInput');
+    const ni = document.getElementById('pdfNameInput');
+    if (!fi.files.length) { alert('Sélectionnez un PDF'); return; }
+    const f = fi.files[0];
+    if (f.type !== 'application/pdf') { alert('PDF uniquement'); return; }
+    const r = new FileReader();
+    r.onload = e => { pdfFiles.push({name: ni.value.trim() || f.name, data: e.target.result}); localStorage.setItem('stager_pdfs', JSON.stringify(pdfFiles)); renderPdfList(); fi.value = ''; ni.value = ''; };
+    r.readAsDataURL(f);
+});
+
+/* SUBSCRIBE */
+document.getElementById('subscribeBtn')?.addEventListener('click', () => {
+    const e = document.getElementById('subsEmail').value;
+    const m = document.getElementById('subscribeMsg');
+    if (!e.includes('@')) { m.innerHTML='<span style="color:#ffb3b3;">✖ Email invalide</span>'; return; }
+    m.innerHTML='<span style="color:#b9f6ca;">✓ Inscription réussie</span>';
+    setTimeout(() => m.innerHTML='', 2500);
+});
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('.nav-links a[href^="#"]:not([href="#"])').forEach(a => {
+    a.addEventListener('click', function(e) {
+        const id = this.getAttribute('href');
+        if (id && id !== '#') { e.preventDefault(); document.querySelector(id)?.scrollIntoView({behavior:'smooth'}); }
+    });
+});
+
+/* TRANSLATIONS */
+const translations = {
+    fr: {
+        company_name:"Station de dessalement d'eau de mer par osmose inverse",company_slogan:"Performance & Durabilité",
+        nav_home:"Accueil",nav_about:"À propos",nav_services:"Services",nav_contact:"Contact",
+        nav_procedes:"Procédés",nav_news:"Actualités",nav_perf:"Performance",nav_safety:"HSE",nav_stager:"Stagiaires",
+        hero_eyebrow:"Bienvenue sur la plateforme",hero_line1:"Station de Dessalement",hero_line2:"PHOSBOUCRAA",
+        hero_desc:"Excellence opérationnelle pour une production maîtrisée",
+        stat1_label:"Capacité Production Eau Douce",stat2_label:"Capacité Production Eau de Mer",
+        stat3_label:"Consommation Spécifique Eau Douce",stat4_label:"Qualité Produit Eau Douce",
+        actu_title:"Actualités & Événements",actu_see_all:"Voir tout",
+        features_title:"Nos atouts",feature1_title:"Équipe experte",feature1_desc:"Compétences marocaines reconnues.",
+        feature2_title:"Tech avancée",feature2_desc:"Osmose inverse de dernière génération.",
+        feature3_title:"Durabilité",feature3_desc:"Protection environnementale.",
+        feature4_title:"Haute qualité",feature4_desc:"Normes internationales.",
+        about_title:"Expertise marocaine",about_p1:"Leader dans le dessalement d'eau de mer.",about_p2:"Sécurité hydrique pour le Maroc 2030.",
+        stat_plants:"Stations",stat_beneficiaries:"Bénéficiaires/jour",stat_experience:"Années d'expérience",
+        services_title:"Mot de notre DG Mr Mohamed Hallouzi",service1:"Approvisionnement",service2:"Qualité",service3:"Durabilité",service4:"Projets",service5:"Conseil technique",
+        contact_title:"Contactez-nous",address:"Laayoune",newsletter_title:"Newsletter",newsletter_text:"Inscrivez-vous.",subscribe_btn:"S'abonner",
+        copyright:"© 2026 Station de dessalement - Maroc",news_title:"Actualités & Événements",
+        back_btn:"Retour aux actualités",
+        perf_title:"Performance",
+        safety_title:"Santé & Sécurité",safety1_title:"Politique HSE",safety1_desc:"OHSAS 45001, zéro accident.",
+        safety2_title:"Santé publique",safety2_desc:"Contrôle quotidien OMS.",safety3_title:"Protection marine",safety3_desc:"Rejet contrôlé.",
+        stager_title:"Plateforme Stagiaires",stager_info_title:"Ressources",stager_desc:"Documents complets sur la station.",
+        pdf_library:"Bibliothèque PDF",upload_btn:"Télécharger PDF",
+        procedes_title:"Procédés de dessalement",go_to_details:"En savoir plus",details_title:"Unité d'Osmose Inverse",
+        caption_forages:"🔧 Forages et captage d'eau brute",forages_title:"Prise d'Eau et Forages",
+        caption_osmose:"⚡ Technologie d'osmose inverse",osmose_title:"Unité d'Osmose Inverse",
+        caption_pretreat:"🌊 Système de filtration",pretreat_title:"Prétraitement de l'eau de mer",
+        caption_storage:"Stockage et distribution",storage_title:"Post-traitement et distribution"
+    },
+    ar: {
+        company_name:"محطة تحلية مياه البحر بالاسموزية المعاكسة",company_slogan:"الأداء والاستدامة",
+        nav_home:"الرئيسية",nav_about:"من نحن",nav_services:"خدماتنا",nav_contact:"اتصل بنا",
+        nav_procedes:"العمليات",nav_news:"آخر الأخبار",nav_perf:"الأداء",nav_safety:"السلامة",nav_stager:"المتدربون",
+        hero_eyebrow:"مرحباً بكم في المنصة",hero_line1:"محطة تحلية المياه",hero_line2:"PHOSBOUCRAA",
+        hero_desc:"التميز التشغيلي من أجل إنتاج محكوم",
+        stat1_label:"طاقة الإنتاج المياه العذبة",stat2_label:"طاقة الإنتاج مياه البحر",
+        stat3_label:"الاستهلاك النوعي المياه العذبة",stat4_label:"جودة المنتج المياه العذبة",
+        actu_title:"آخر الأخبار والفعاليات",actu_see_all:"عرض الكل",
+        features_title:"مميزاتنا",feature1_title:"فريق خبير",feature1_desc:"كفاءات مغربية معترف بها",
+        feature2_title:"تقنية متقدمة",feature2_desc:"تناضح عكسي من الجيل الأخير",
+        feature3_title:"استدامة",feature3_desc:"حماية البيئة",feature4_title:"جودة عالية",feature4_desc:"معايير دولية",
+        about_title:"خبرة مغربية",about_p1:"رواد في تحلية مياه البحر",about_p2:"الأمن المائي للمغرب 2030",
+        stat_plants:"محطات",stat_beneficiaries:"مستفيد/يوم",stat_experience:"سنوات خبرة",
+        services_title:"خدماتنا",service1:"التزويد",service2:"الجودة",service3:"الاستدامة",service4:"المشاريع",service5:"استشارات تقنية",
+        contact_title:"اتصل بنا",address:"العيون",newsletter_title:"النشرة البريدية",newsletter_text:"اشترك الآن",subscribe_btn:"اشترك",
+        copyright:"© 2026 محطة التحلية - المغرب",news_title:"آخر الأخبار والفعاليات",
+        back_btn:"العودة إلى الأخبار",
+        perf_title:"الأداء",
+        safety_title:"الصحة والسلامة",safety1_title:"سياسة HSE",safety1_desc:"OHSAS 45001، صفر حوادث",
+        safety2_title:"الصحة العامة",safety2_desc:"مراقبة يومية WHO",safety3_title:"حماية البيئة البحرية",safety3_desc:"تصريف مراقب",
+        stager_title:"منصة المتدربين",stager_info_title:"الموارد",stager_desc:"وثائق شاملة عن المحطة",
+        pdf_library:"مكتبة PDF",upload_btn:"رفع PDF",
+        procedes_title:"عمليات التحلية",go_to_details:"المزيد",details_title:"وحدة التناضح العكسي",
+        caption_forages:"الآبار",forages_title:"مياه البحر والآبار",
+        caption_osmose:"التناضح العكسي",osmose_title:"وحدة التناضح العكسي",
+        caption_pretreat:"نظام الترشيح",pretreat_title:"المعالجة الأولية",
+        caption_storage:"التخزين والتوزيع",storage_title:"المعالجة اللاحقة والتوزيع"
+    },
+    en: {
+        company_name:"Seawater Desalination Plant - Reverse Osmosis",company_slogan:"Performance & Sustainability",
+        nav_home:"Home",nav_about:"About",nav_services:"Services",nav_contact:"Contact",
+        nav_procedes:"Processes",nav_news:"News",nav_perf:"Performance",nav_safety:"H&S",nav_stager:"Trainees",
+        hero_eyebrow:"Welcome to the platform",hero_line1:"Desalination Plant",hero_line2:"PHOSBOUCRAA",
+        hero_desc:"Operational excellence for controlled production",
+        stat1_label:"Production Capacity Fresh Water",stat2_label:"Production Capacity Seawater",
+        stat3_label:"Specific Consumption Fresh Water",stat4_label:"Product Quality Fresh Water",
+        actu_title:"News & Events",actu_see_all:"View all",
+        features_title:"Our assets",feature1_title:"Expert team",feature1_desc:"Recognized Moroccan skills.",
+        feature2_title:"Advanced tech",feature2_desc:"Latest generation reverse osmosis.",
+        feature3_title:"Sustainability",feature3_desc:"Environmental protection.",feature4_title:"High quality",feature4_desc:"International standards.",
+        about_title:"Moroccan expertise",about_p1:"Leader in seawater desalination.",about_p2:"Water security for Morocco 2030.",
+        stat_plants:"Plants",stat_beneficiaries:"Beneficiaries/day",stat_experience:"Years of experience",
+        services_title:"Our services",service1:"Supply",service2:"Quality",service3:"Sustainability",service4:"Projects",service5:"Technical consulting",
+        contact_title:"Contact us",address:"Laâyoune",newsletter_title:"Newsletter",newsletter_text:"Subscribe now",subscribe_btn:"Subscribe",
+        copyright:"© 2026 Desalination Plant - Morocco",news_title:"News & Events",
+        back_btn:"Back to news",
+        perf_title:"Performance",
+        safety_title:"Health & Safety",safety1_title:"HSE policy",safety1_desc:"OHSAS 45001, zero accidents",
+        safety2_title:"Public health",safety2_desc:"Daily WHO compliance",safety3_title:"Marine protection",safety3_desc:"Controlled discharge",
+        stager_title:"Trainee platform",stager_info_title:"Resources",stager_desc:"Comprehensive documents about the plant",
+        pdf_library:"PDF Library",upload_btn:"Upload PDF",
+        procedes_title:"Desalination processes",go_to_details:"Learn more",details_title:"Reverse Osmosis Unit",
+        caption_forages:"🔧 Water intake and boreholes",forages_title:"Water Intake and Boreholes",
+        caption_osmose:"⚡ Reverse Osmosis Technology",osmose_title:"Reverse Osmosis Unit",
+        caption_pretreat:"🌊 Filtration System",pretreat_title:"Seawater Pretreatment",
+        caption_storage:"Storage and Distribution",storage_title:"Post-treatment and Distribution"
+    }
+};
+
+function updateLanguage(lang) {
+    if (!translations[lang]) return;
+    if (lang === 'ar') {
+        document.body.classList.replace('ltr','rtl');
+        document.body.style.direction='rtl';
+        document.documentElement.lang='ar';
+    } else {
+        document.body.classList.replace('rtl','ltr');
+        document.body.style.direction='ltr';
+        document.documentElement.lang=lang;
+    }
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const k = el.getAttribute('data-key');
+        if (translations[lang][k]) {
+            if (el.tagName==='INPUT' && el.placeholder) el.placeholder = translations[lang][k];
+            else el.innerText = translations[lang][k];
+        }
+    });
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang')===lang));
+    updateBackArrow();
+    renderActuStrip();
+    renderActuGrid();
+    const perfTitle = document.querySelector('#perfPage .page-header h1 span');
+    if (perfTitle && translations[lang]?.perf_title) perfTitle.innerText = translations[lang].perf_title;
+}
+
+let currentLang = 'fr';
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => updateLanguage(b.getAttribute('data-lang'))));
+
+/* INIT */
+updateLanguage('fr');
+renderActuStrip();
+renderPerfPage();
+</script>
+</body>
+</html>
